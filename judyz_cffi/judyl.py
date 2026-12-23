@@ -7,7 +7,7 @@ from .exceptions import JudyError
 from .internal import _cjudy, _ffi, _load
 
 if TYPE_CHECKING:
-    from typing import Iterable
+    from collections.abc import Iterable
 
     TKey = int
 
@@ -127,7 +127,7 @@ class JudyL(_JudyCommon):
             return
         v = int(_ffi.cast("signed long", p[0]))
         yield index[0], v
-        while 1:
+        while True:
             p = _cjudy.JudyLNext(self._array[0], index, err)
             if p == JudyL.M1:
                 raise Exception(f"err={err.je_Errno}")
@@ -141,7 +141,7 @@ class JudyL(_JudyCommon):
         if p == _ffi.NULL:
             return
         yield index[0]
-        while 1:
+        while True:
             p = _cjudy.JudyLNext(self._array[0], index, err)
             if p == JudyL.M1:
                 raise Exception(f"err={err.je_Errno}")

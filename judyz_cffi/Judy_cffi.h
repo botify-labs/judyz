@@ -244,4 +244,3 @@ extern Word_t JudyMalloc(Word_t);               // words reqd => words allocd.
 extern Word_t JudyMallocVirtual(Word_t);        // words reqd => words allocd.
 extern void   JudyFree(Pvoid_t, Word_t);        // free, size in words.
 extern void   JudyFreeVirtual(Pvoid_t, Word_t); // free, size in words.
-
