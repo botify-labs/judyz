@@ -7,5 +7,10 @@ def _load():
 
     from ._judy_cffi import ffi
 
-    cjudy = ffi.dlopen(ctypes.util.find_library("Judy"))
+    libjudy = ctypes.util.find_library("Judy")
+    if libjudy is None:
+        raise ImportError(
+            "libJudy not found. On Debian and Ubuntu: `apt install libjudydebian1`."
+        )
+    cjudy = ffi.dlopen(libjudy)
     _ffi, _cjudy = ffi, cjudy
