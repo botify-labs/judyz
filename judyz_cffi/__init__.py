@@ -2,9 +2,11 @@
 CFFI loader for Judy.
 """
 
-__version__ = "0.9.0"
+from importlib.metadata import version
 
 from judyz_cffi.internal import _load
+
+__version__ = version("judyz-cffi")
 
 _load()
 

@@ -1,54 +1,21 @@
 # judyz
 
-judyz is another (pair of) Python wrapper(s) for the [Judy](http://judy.sourceforge.net/)
-library.
+Python wrapper for the [Judy](https://judy.sourceforge.net/) library, using
+[CFFI](https://cffi.readthedocs.io/).
 
-It implements both a [CFFI](https://cffi.readthedocs.org/) and a [Cython](http://http://cython.org/)
-wrapper.
+## Installation
 
-Note that the Cython wrapper is currently unmaintained: it doesn't work with PyPy, unlike CFFI.
+judyz loads libJudy at runtime. On Debian and Ubuntu:
 
-`judyz-cython` must be compiled, unlike `judyz-cffi`.
+    apt install libjudydebian1
+    pip install judyz-cffi
 
-## Compilation Requirements
+## Development
 
-* libjudy-dev
-* cython
-* libffi-dev
-* python-cffi (or pypy)
-* ...
+Install libJudy and [uv](https://docs.astral.sh/uv/), then:
 
+    uv run pytest
+    uv run prek run --all-files
 
-## Distribution
-
-`judyz-cffi` is distributed as source:
-
-    python setup.py sdist
-
-`judyz_cython` can be distributed as a wheel:
-
-    python setup.py bdist_wheel
-
-See the Dockerfile for an example of a Python 3.7 wheel.
-
-To compile `judyz-cython` inplace:
-
-```
-cd src/judycython
-python setup.py build_ext -i
-cd ../..
-nosetests
-```
-
-## Installation From Local Build
-
-If `pip install` doesn't work:
-`pip install --pre --no-index --find-links .../judyz/src/judyzcffi/dist/judyz_cffi-0.1.tar.gz judyz-cffi`
-
-`easy_install .../judyz/src/judyzcython/dist/judyz_cython-0.1-py2.7-linux-x86_64.egg`
-
-
-## Usage Requirements
-
-* libjudydebian1 (not the Ubuntu 14.04 buggy one)
-* `judyz-cffi`: currently tested with libffi6 or libffi7
+To release a new version, publish a GitHub release with a `vX.Y.Z` tag: CI uploads it to PyPI once
+a maintainer approves the deployment.

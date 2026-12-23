@@ -1,0 +1,51 @@
+[build-system]
+requires = ["cffi", "setuptools>=77", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judyz-cffi"
+dynamic = ["version"]
+description = "Python CFFI Judy wrapper"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+]
+authors = [{ name = "Yves Bastide", email = "yves@botify.com" }]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["cffi>=1.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/botify-labs/judyz"
+
+[dependency-groups]
+dev = ["prek", "pytest", "pytest-cov", "ruff", "zizmor"]
+
+[tool.setuptools]
+packages = ["judyz_cffi"]
+
+[tool.setuptools_scm]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { git = { commit = true, tags = true } },
+    # What _judy_cffi.py is generated from.
+    { file = "setup.py" },
+    { file = "judyz_cffi/_build.py" },
+    { file = "judyz_cffi/Judy_cffi.h" },
+]
+exclude-newer = "5 days"
+
+[tool.coverage.run]
+omit = ["judyz_cffi/_judy_cffi.py"] # generated
+relative_files = true
+
+[tool.ruff.lint]
+# Not ruff's default rules: they take these classes for dicts, and their fixes break the code.
+select = ["E", "F", "I", "UP", "W"]
