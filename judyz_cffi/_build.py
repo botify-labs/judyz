@@ -8,5 +8,6 @@ ffi.set_source("judyz_cffi._judy_cffi", None)
 
 ffi.cdef(open(JUDY_CFFI_H).read())
 
-if __name__ == "__main__":
-    ffi.compile()
+# cffi_modules only puts the generated module in the wheel:
+# also write it next to the sources, for editable installs.
+ffi.compile()

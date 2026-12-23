@@ -7,7 +7,7 @@ from .exceptions import JudyError
 from .internal import _cjudy, _ffi, _load
 
 if TYPE_CHECKING:
-    from typing import Iterable, Mapping
+    from collections.abc import Iterable, Mapping
 
     TKey = str
 
@@ -60,7 +60,7 @@ class JudySLIterator:
     def __iter__(self):
         return self
 
-    def next(self) -> tuple[str, int]:
+    def __next__(self) -> tuple[str, int]:
         err = _ffi.new("JError_t *")
         if self._state == JudySLIterator._STATE_FIRST:
             p = _cjudy.JudySLFirst(self._array[0], self._index, err)
@@ -78,8 +78,6 @@ class JudySLIterator:
         v = _ffi.cast("signed long", p[0])
         k = _ffi.string(self._index).decode("utf-8")
         return k, int(v)
-
-    __next__ = next
 
 
 class JudySL(_JudyCommon):

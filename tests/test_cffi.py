@@ -1,19 +1,15 @@
-"""
-(nose)tests.
-"""
-
-import inspect
-import os
-
-# HACK
 import sys
 
-from nose.tools import raises
-
-path = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
-sys.path.append(os.path.join(path, "../../judyz"))
+import pytest
 
 from judyz_cffi import Judy1, JudyL, JudySL
+from judyz_cffi.internal import _load
+
+
+def test_load_without_libjudy(monkeypatch):
+    monkeypatch.setattr("ctypes.util.find_library", lambda name: None)
+    with pytest.raises(ImportError, match="libJudy.*libjudydebian1"):
+        _load()
 
 
 def test_j1_compiled_ok():
@@ -97,9 +93,8 @@ def test_j1_len():
     j.clear()
 
 
-@raises(KeyError)
 def test_j1_remove_absent():
-    with Judy1() as j:
+    with pytest.raises(KeyError), Judy1() as j:
         j.remove(42)
 
 
@@ -157,10 +152,9 @@ def test_jl_len():
         assert len(j) == 10
 
 
-@raises(KeyError)
 def test_jl_getitem_absent():
-    with JudyL() as j:
-        x = j[12]
+    with pytest.raises(KeyError), JudyL() as j:
+        j[12]
 
 
 def test_jl_get_absent():
@@ -267,6 +261,12 @@ def test_jsl_4():
         assert jitems == kv
 
 
+def test_jsl_iter():
+    kv = [("a", 1), ("b", 2)]
+    with JudySL(kv) as j:
+        assert list(j) == kv
+
+
 def test_jsl_first_next():
     kv = [("bbbb", 2), ("aaaaa", 1), ("ccc", 3), ("dd", 4), ("e", 5)]
     with JudySL(kv) as j:
@@ -304,7 +304,7 @@ def jdsn(fd):
             line = line.rstrip("\n")
             j.inc(line)
         for k, v in j:
-            print("{}\t{}".format(k, v))
+            print(f"{k}\t{v}")
 
 
 if __name__ == "__main__":

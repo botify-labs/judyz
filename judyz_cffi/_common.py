@@ -3,7 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from typing import ClassVar, Iterable, Mapping
+    from collections.abc import Iterable, Mapping
+    from typing import ClassVar
 
     TKey = ClassVar["TKey"]
 
@@ -23,5 +24,5 @@ class _JudyCommon:
             for key in other:
                 self[key] = other[key]
         else:
-            for (k, v) in other:
+            for k, v in other:
                 self[k] = v
